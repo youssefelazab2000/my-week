@@ -104,7 +104,9 @@
     open(head(o)
       + (off ? '' : '<button class="btn" data-a="move">Move, this week only</button><button class="btn" data-a="cancel">Cancel, this week only</button>')
       + (changed ? '<button class="btn" data-a="restore">Back to the usual time</button>' : '')
-      + '<button class="btn quiet" data-a="every">Change every week</button>', {
+      + '<button class="btn quiet" data-a="every">Change every week</button>'
+      + '<button class="btn quiet" data-a="del">Delete from this week on</button>', {
+      del: () => { sheet.close(); save(C.stopSeries(items, o.series, o.week), 'Deleted from this week on'); },
       move: () => form({ mode: 'move', o }),
       cancel: () => { sheet.close(); save([{ id: `${o.series}@${o.week}`, kind: 'change', series: o.series, week: o.week, status: 'cancelled' }], 'Cancelled this week'); },
       restore: () => { sheet.close(); save([{ ...change, deleted: true }], 'Back to the usual time'); },
