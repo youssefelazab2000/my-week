@@ -1,0 +1,50 @@
+:root{--bg:#f7f6f3;--card:#fff;--ink:#33383d;--soft:#6f757a;--faint:#9a9fa3;--line:#f0efeb;--btn:#f2f1ed;
+--day:#5d6368;--accent:#4f6b5c;--on-accent:#fff;--today:#4f7a63;--home:#8fae9b;--clinic:#8ea5bd;--lecture:#a99cba;--personal:#cfa58e;--warn:#9a5b2b;color-scheme:light}
+:root[data-theme="dark"]{--bg:#121519;--card:#1c2127;--ink:#eceae5;--soft:#b3b8bd;--faint:#858c93;--line:#2a3038;--btn:#2a3038;
+--day:#ffab5c;--accent:#ff9f45;--on-accent:#1b1206;--today:#ffd166;--home:#4fe0a6;--clinic:#55b8ff;--lecture:#c79bff;--personal:#ff7a9c;--warn:#ffd166;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,Roboto,"Segoe UI",system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:env(safe-area-inset-top) 20px 110px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:28px 0 2px}
+h1{margin:0;font-size:23px;font-weight:600;cursor:pointer}
+header p{margin:4px 0 0;color:var(--faint);font-size:14px}
+nav{display:flex}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+nav button{width:40px;height:40px;border-radius:20px;color:var(--soft);font-size:21px}
+nav button:hover{background:var(--btn)}
+h2{scroll-margin-top:12px;font-size:14px;font-weight:600;margin:22px 4px 8px;color:var(--day)}
+h2 em{font-style:normal;font-weight:400;color:var(--today);margin-left:8px}
+h2 small{font-weight:400;color:var(--faint);margin-left:8px}
+.card{background:var(--card);border-radius:16px;padding:4px 16px}
+.row{display:grid;grid-template-columns:64px 8px 1fr;gap:14px;align-items:center;min-height:54px;width:100%;text-align:left;padding:6px 0}
+.row+.row{border-top:1px solid var(--line)}
+.time{font-size:15px;white-space:nowrap}
+.time span{display:block;font-size:12px;color:var(--faint)}
+.time b{font-weight:400;font-size:11px;color:var(--faint);margin-left:2px}
+.dot{width:8px;height:8px;border-radius:4px;display:inline-block}
+.dot.home{background:var(--home)}.dot.clinic{background:var(--clinic)}.dot.lecture{background:var(--lecture)}.dot.personal{background:var(--personal)}
+.note{display:block;font-size:12px;color:var(--faint);margin-top:2px}
+.name{overflow-wrap:anywhere}
+.off .time,.off .name,.off .time span,.off .time b{color:var(--faint)}
+.off .dot{opacity:.35}
+.cancelled .time,.cancelled .name{text-decoration:line-through}
+.empty{color:var(--faint);font-size:13px;margin:0 4px}
+#add{position:fixed;right:max(22px,calc(50% - 250px));bottom:calc(22px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:27px;background:var(--accent);color:var(--on-accent);font-size:28px}
+dialog{border:0;padding:22px;width:100%;max-width:520px;margin:auto auto 0;border-radius:26px 26px 0 0;background:var(--card);color:var(--ink);max-height:92vh}
+dialog::backdrop{background:#0007}
+@media(min-width:700px){dialog{margin:auto;border-radius:26px}}
+dialog h3{margin:0;font-size:19px}
+.sub{color:var(--faint);font-size:14px;margin:4px 0 14px}
+.btn{display:block;width:100%;background:var(--btn);border-radius:14px;padding:14px;margin-top:10px;text-align:center}
+.btn.primary{background:var(--accent);color:var(--on-accent);font-weight:600}
+.btn.quiet{background:none;color:var(--soft)}
+label{display:block;font-size:13px;color:var(--soft);margin-top:12px}
+input,select{display:block;width:100%;margin-top:4px;padding:11px 12px;font:inherit;color:var(--ink);background:var(--btn);border:0;border-radius:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.warn{color:var(--warn);font-size:13px;margin:10px 0 0;min-height:1em}
+.seg{display:flex;gap:8px}.seg .btn[aria-pressed="true"]{outline:2px solid var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:13px;color:var(--soft);align-items:center}
+.legend i{margin-right:6px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;display:flex;gap:14px;align-items:center;white-space:nowrap;font-size:14px}
+#toast[hidden]{display:none}
+#toast button{font-weight:700;text-decoration:underline}
